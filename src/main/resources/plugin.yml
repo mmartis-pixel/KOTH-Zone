@@ -1,0 +1,15 @@
+name: KOTH
+version: '${version}'
+main: cz.mmartis.koth.KothPlugin
+api-version: '26.3'
+author: mmartis
+description: King of the Hill events with a schedule, bossbar, rewards and PlaceholderAPI placeholders.
+softdepend: [PlaceholderAPI]
+
+permissions:
+  koth.use:
+    description: Event status and the next scheduled start (/koth, /koth next).
+    default: true
+  koth.admin:
+    description: Manage arenas, start and stop events, reload the configuration.
+    default: op

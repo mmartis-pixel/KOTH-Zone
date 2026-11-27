@@ -1,0 +1,43 @@
+# KOTH configuration.
+# After editing, run /koth reload (no restart needed). A running event is stopped by the reload.
+# A wrong value only falls back to its default; the console tells you which one and why.
+
+# How long (in seconds) one player must hold the zone alone to win.
+# While two or more players are in the zone, the timer of the current capper pauses.
+# When the capper leaves the zone (walks out, dies, logs out, changes world or game mode), the timer resets.
+capture-time: 180
+
+# Longest time (in minutes) an event may run. When it runs out, the event ends without a winner.
+max-duration: 15
+
+# Time zone for the schedule below, e.g. Europe/Prague, America/New_York, UTC.
+# List of names: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+# Leave empty to use the server's time zone.
+timezone: Europe/Prague
+
+# Automatic starts. One line = "<DAY> <HH:mm> <arena>".
+# DAY is MON, TUE, WED, THU, FRI, SAT, SUN, or DAILY for every day.
+# A start that is missed because the server was offline is not made up later.
+# If an event is already running at that time, the scheduled start is skipped (the console logs it).
+# Example:
+# schedule:
+#   - "SAT 18:00 arena1"
+#   - "DAILY 20:00 arena2"
+schedule: []
+
+# Minutes before a scheduled start when the chat announces it.
+announce-before: [10, 5, 1]
+
+bossbar:
+  # Show a bossbar with the capper's name and progress while an event runs.
+  enabled: true
+  # Who sees the bossbar: "all" = every online player, "world" = only players in the arena's world.
+  visible-to: all
+
+# Console commands run when a player wins. %player% is replaced with the winner's name.
+# Any command works, so any economy or crates plugin can be used. Examples:
+#   - "eco give %player% 500"
+#   - "crate key give %player% koth 1"
+# A failing command is logged and the rest still run. An empty list [] gives no reward.
+rewards:
+  - "minecraft:give %player% minecraft:diamond 3"

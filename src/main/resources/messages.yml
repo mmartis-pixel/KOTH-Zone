@@ -1,0 +1,67 @@
+# KOTH messages. Format: MiniMessage, https://docs.advntr.dev/minimessage/format.html
+# Any message can contain <prefix>, which is replaced by the prefix below.
+# After editing, run /koth reload. A deleted key falls back to the built-in text.
+# Times like <time> or <time-left> look like 2:59, 1:02:03 or 2d 3:04:05.
+
+# Text inserted wherever a message contains <prefix>.
+prefix: "<dark_gray>[<gold>KOTH</gold>]</dark_gray> "
+
+# A command only a player can use (pos1, pos2) was typed in the console.
+players-only: "<prefix><red>Only players can use this command."
+
+# /koth reload. <error> = the broken file and the reason; the previous configuration stays active.
+reload-success: "<prefix><green>Configuration reloaded."
+reload-failed: "<prefix><red>Reload failed, keeping the previous configuration. <gray><error>"
+
+# /koth when no event runs.
+status-idle: "<prefix><gray>No KOTH event is running. <yellow>/koth next</yellow> shows the next one."
+# /koth while an event runs. <arena>, <player> = capper (empty when nobody), <time-left> = capture time
+# the capper still needs, <event-time-left> = time until the event ends without a winner.
+status-running: "<prefix><gold>KOTH on <yellow><arena></yellow> is running. <gray>Capper: <white><player></white>, <time-left> to win. Event ends in <event-time-left>."
+status-nobody: "nobody"
+
+# /koth next. <arena>, <time> = date and time in the configured time zone, <in> = time until the start.
+next: "<prefix><gray>Next KOTH: <yellow><arena></yellow> at <white><time></white> (in <in>)."
+next-none: "<prefix><gray>No KOTH event is scheduled."
+
+# Arena commands. <arena> = arena name.
+arena-created: "<prefix><green>Arena <arena> created. Stand in one corner and use /koth pos1 <arena>, then /koth pos2 <arena> in the opposite corner."
+arena-exists: "<prefix><red>Arena <arena> already exists."
+arena-invalid-name: "<prefix><red>Arena names may only use letters, digits, _ and - (at most 32 characters)."
+arena-unknown: "<prefix><red>There is no arena <arena>. <gray>/koth list"
+arena-deleted: "<prefix><green>Arena <arena> deleted."
+arena-in-use: "<prefix><red>Arena <arena> is used by the running event. Stop it first with /koth stop."
+# <pos> = pos1 or pos2, <x> <y> <z> = block coordinates, <world> = world name.
+pos-set: "<prefix><green><pos> of <arena> set to <x> <y> <z> in <world>."
+# The other point was in a different world, so it was removed. Both points must be in the same world.
+pos-set-other-cleared: "<prefix><yellow><pos> of <arena> set to <x> <y> <z> in <world>. The other point was in another world and was removed, set it again."
+arena-list: "<prefix><gray>Arenas: <white><arenas>"
+arena-list-empty: "<prefix><gray>No arenas yet. <yellow>/koth create NAME"
+# /koth info. <pos1>, <pos2> = "x y z" or the not-set text below.
+arena-info: "<prefix><gold><arena></gold><gray>: world <white><world></white>, pos1 <white><pos1></white>, pos2 <white><pos2></white>"
+not-set: "<red>not set"
+# arenas.yml could not be read at startup; arena changes are blocked so the file is not overwritten.
+arenas-broken: "<prefix><red>arenas.yml is broken. Fix it and run /koth reload."
+# Writing arenas.yml failed. <error> = reason.
+save-failed: "<prefix><red>Could not save arenas.yml: <error>"
+
+# /koth start and /koth stop.
+already-running: "<prefix><red>A KOTH event is already running on <arena>."
+not-running: "<prefix><red>No KOTH event is running."
+arena-incomplete: "<prefix><red>Arena <arena> needs both pos1 and pos2 first."
+world-not-loaded: "<prefix><red>World <world> of arena <arena> is not loaded."
+
+# Broadcasts to everyone. <arena>, <player>, <minutes>, <capture-time>.
+announce: "<prefix><gold>KOTH on <yellow><arena></yellow> starts in <minutes> min!"
+event-started: "<prefix><gold>KOTH on <yellow><arena></yellow> has started! Hold the zone alone for <capture-time> to win."
+event-stopped: "<prefix><red>The KOTH event on <arena> was stopped."
+capper-new: "<prefix><yellow><player></yellow><gray> is capturing <arena>!"
+contested: "<prefix><red><arena> is contested!"
+won: "<prefix><gold><player></gold><green> won KOTH on <arena>!"
+timeout: "<prefix><gray>Time is up, KOTH on <arena> ended without a winner."
+
+# Bossbar title. Green while someone captures, red while contested, white when the zone is empty.
+# <arena>, <player>, <time-left>, <event-time-left>.
+bossbar-capturing: "<yellow><player></yellow> <gray>captures</gray> <gold><arena></gold> <white><time-left>"
+bossbar-contested: "<red>Contested!</red> <gold><arena></gold>"
+bossbar-empty: "<gold><arena></gold> <gray>- step into the zone! Ends in <event-time-left>"
