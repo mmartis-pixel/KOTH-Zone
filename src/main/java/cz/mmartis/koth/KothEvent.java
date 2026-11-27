@@ -7,8 +7,10 @@ import cz.mmartis.koth.game.CaptureGame;
 import cz.mmartis.koth.game.Snapshot;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Color;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Particle;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitTask;
@@ -27,6 +29,8 @@ final class KothEvent {
 
     /** How often the zone is sampled. Only decides how fast the plugin reacts; time comes from the clock. */
     static final long SAMPLE_TICKS = 10;
+    private static final double PARTICLE_RANGE = 48;
+    private static final float PARTICLE_SIZE = 1.5f;
 
     private final KothPlugin plugin;
     private final Arena arena;
@@ -34,6 +38,7 @@ final class KothEvent {
     private final CaptureGame game;
     private final BossBar bar = BossBar.bossBar(Component.empty(), 0f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS);
     private final BukkitTask task;
+    private final List<Arena.Point> outline;
     private String capperName = "";
 
     KothEvent(KothPlugin plugin, Arena arena, KothConfig config, Clock clock) {
@@ -41,6 +46,7 @@ final class KothEvent {
         this.arena = arena;
         this.config = config;
         this.game = new CaptureGame(clock, config.captureTime(), config.maxDuration());
+        this.outline = arena.outline(0.5);
         plugin.broadcast("event-started", Map.of("arena", arena.name(), "capture-time", Messages.time(config.captureTime())));
         task = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 0, SAMPLE_TICKS);
     }
@@ -88,7 +94,26 @@ final class KothEvent {
             }
         }
         updateBossBar();
+        showZone(world);
         plugin.publishSnapshot();
+    }
+
+    /** Outlines the zone for players near it, in the bossbar's colour. */
+    private void showZone(World world) {
+        if (!config.zoneParticles() || world == null) {
+            return;
+        }
+        Color color = game.contested() ? Color.RED : game.capper() != null ? Color.LIME : Color.WHITE;
+        Particle.DustOptions dust = new Particle.DustOptions(color, PARTICLE_SIZE);
+        for (Player player : world.getPlayers()) {
+            Location at = player.getLocation();
+            if (arena.near(world.getName(), at.getX(), at.getZ(), PARTICLE_RANGE)) {
+                for (Arena.Point p : outline) {
+                    // force: also drawn past the client's normal particle distance, up to PARTICLE_RANGE
+                    player.spawnParticle(Particle.DUST, p.x(), p.y(), p.z(), 1, 0, 0, 0, 0, dust, true);
+                }
+            }
+        }
     }
 
     /** Alive, in survival or adventure, inside the zone. */

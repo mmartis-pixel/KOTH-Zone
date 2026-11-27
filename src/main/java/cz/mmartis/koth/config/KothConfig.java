@@ -14,14 +14,14 @@ import java.util.function.Consumer;
 /** Immutable snapshot of config.yml. Reload builds a new one and swaps it. */
 public record KothConfig(Duration captureTime, Duration maxDuration, ZoneId timezone, Schedule schedule,
                          List<Duration> announceBefore, boolean bossbar, boolean bossbarWorldOnly,
-                         List<String> rewards) {
+                         boolean zoneParticles, List<String> rewards) {
 
     private static final int DEFAULT_CAPTURE_SECONDS = 180;
     private static final int DEFAULT_MAX_MINUTES = 15;
 
     public static final KothConfig DEFAULT = new KothConfig(Duration.ofSeconds(DEFAULT_CAPTURE_SECONDS),
             Duration.ofMinutes(DEFAULT_MAX_MINUTES), ZoneId.systemDefault(), Schedule.EMPTY,
-            List.of(Duration.ofMinutes(10), Duration.ofMinutes(5), Duration.ofMinutes(1)), true, false, List.of());
+            List.of(Duration.ofMinutes(10), Duration.ofMinutes(5), Duration.ofMinutes(1)), true, false, true, List.of());
 
     public KothConfig {
         announceBefore = List.copyOf(announceBefore);
@@ -62,6 +62,7 @@ public record KothConfig(Duration captureTime, Duration maxDuration, ZoneId time
                 announceBefore,
                 root.getBoolean("bossbar.enabled", true),
                 visibleTo.equals("world"),
+                root.getBoolean("zone-particles", true),
                 root.getStringList("rewards"));
     }
 

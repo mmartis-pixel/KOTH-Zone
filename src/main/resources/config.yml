@@ -34,6 +34,11 @@ bossbar:
   # Who sees the bossbar: "all" = every online player, "world" = only players in the arena's world.
   visible-to: all
 
+# While an event runs, outline the zone on the ground with particles, in the bossbar's colour:
+# white = nobody captures, green = someone captures, red = contested.
+# Only players within 48 blocks of the zone get them.
+zone-particles: true
+
 # Console commands run when a player wins. %player% is replaced with the winner's name.
 # Any command works, so any economy or crates plugin can be used. Examples:
 #   - "eco give %player% 500"

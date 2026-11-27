@@ -39,6 +39,7 @@ class KothConfigTest {
         assertEquals(List.of(Duration.ofMinutes(10), Duration.ofMinutes(5), Duration.ofMinutes(1)), config.announceBefore());
         assertTrue(config.bossbar());
         assertFalse(config.bossbarWorldOnly());
+        assertTrue(config.zoneParticles());
         assertEquals(1, config.rewards().size());
     }
 
@@ -74,6 +75,12 @@ class KothConfigTest {
         assertEquals(KothConfig.DEFAULT.announceBefore(), config.announceBefore());
         assertTrue(config.rewards().isEmpty());
         assertTrue(config.schedule().entries().isEmpty());
+        assertTrue(config.zoneParticles());
         assertEquals(List.of(), warnings);
+    }
+
+    @Test
+    void zoneParticlesCanBeTurnedOff() throws Exception {
+        assertFalse(parse("zone-particles: false\n").zoneParticles());
     }
 }

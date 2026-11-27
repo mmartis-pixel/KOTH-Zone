@@ -19,6 +19,33 @@ class ArenaTest {
     private static final Arena ARENA = new Arena("hill", "world", new BlockPos(12, 64, -3), new BlockPos(10, 65, -5));
 
     @Test
+    void outlineRunsAroundTheZoneFloorEvenly() {
+        List<Arena.Point> outline = ARENA.outline(0.5);
+
+        assertEquals(24, outline.size()); // block edges x 10..13, z -5..-2: 4 sides of 3 blocks, every half block
+        assertEquals(24, outline.stream().distinct().count());
+        for (Arena.Point p : outline) {
+            assertEquals(64.1, p.y(), 1e-9); // just above the floor of the lowest corner block
+            boolean onSide = p.x() == 10 || p.x() == 13 || p.z() == -5 || p.z() == -2;
+            boolean inRange = p.x() >= 10 && p.x() <= 13 && p.z() >= -5 && p.z() <= -2;
+            assertTrue(onSide && inRange, p.toString());
+        }
+        for (double[] corner : new double[][] {{10, -5}, {13, -5}, {13, -2}, {10, -2}}) {
+            assertTrue(outline.contains(new Arena.Point(corner[0], 64.1, corner[1])));
+        }
+        assertEquals(List.of(), new Arena("a", null, null, null).outline(0.5));
+    }
+
+    @Test
+    void nearMeansWithinRangeOfTheZoneInTheSameWorld() {
+        assertTrue(ARENA.near("world", 11, -4, 48)); // inside
+        assertTrue(ARENA.near("world", 13 + 48, -4, 48)); // 48 blocks from the east side
+        assertFalse(ARENA.near("world", 13 + 48.5, -4, 48));
+        assertFalse(ARENA.near("world", 13 + 40, -2 + 40, 48)); // diagonal: about 56.6
+        assertFalse(ARENA.near("nether", 11, -4, 48));
+    }
+
+    @Test
     void containsBothCornerBlocksWhole() {
         assertTrue(ARENA.contains("world", 10, 64, -5));
         assertTrue(ARENA.contains("world", 12, 65, -3));
