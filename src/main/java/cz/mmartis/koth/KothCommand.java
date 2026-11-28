@@ -36,7 +36,9 @@ final class KothCommand {
 
     LiteralCommandNode<CommandSourceStack> node() {
         return Commands.literal("koth")
-                .requires(source -> source.getSender().hasPermission("koth.use"))
+                // koth.admin alone is enough: a server may take koth.use from everyone to hide /koth from players
+                .requires(source -> source.getSender().hasPermission("koth.use")
+                        || source.getSender().hasPermission("koth.admin"))
                 .executes(ctx -> status(sender(ctx)))
                 .then(Commands.literal("next").executes(ctx -> next(sender(ctx))))
                 .then(admin("create").then(Commands.argument("arena", StringArgumentType.word())

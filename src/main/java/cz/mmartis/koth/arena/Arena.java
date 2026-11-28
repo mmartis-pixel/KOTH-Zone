@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
+import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
@@ -107,7 +107,7 @@ public record Arena(String name, String world, BlockPos pos1, BlockPos pos2) {
 
     /** @return arenas by name, lookup ignores case */
     public static Map<String, Arena> load(ConfigurationSection root, Consumer<String> warn) {
-        Map<String, Arena> arenas = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, Arena> arenas = new ConcurrentSkipListMap<>(String.CASE_INSENSITIVE_ORDER);
         ConfigurationSection section = root.getConfigurationSection("arenas");
         if (section == null) {
             return arenas;

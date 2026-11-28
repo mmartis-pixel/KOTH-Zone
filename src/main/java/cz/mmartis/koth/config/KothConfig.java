@@ -52,6 +52,11 @@ public record KothConfig(Duration captureTime, Duration maxDuration, ZoneId time
             }
         }
 
+        if (captureTime.compareTo(maxDuration) > 0) {
+            warn.accept("config.yml: capture-time (" + captureTime.toSeconds() + " s) is longer than max-duration ("
+                    + maxDuration.toMinutes() + " min): nobody can win before the event ends");
+        }
+
         String visibleTo = root.getString("bossbar.visible-to", "all").toLowerCase(Locale.ROOT);
         if (!visibleTo.equals("all") && !visibleTo.equals("world")) {
             warn.accept("config.yml: bossbar.visible-to must be 'all' or 'world', using 'all'");

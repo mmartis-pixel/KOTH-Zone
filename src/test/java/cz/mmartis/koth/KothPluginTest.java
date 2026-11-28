@@ -19,6 +19,9 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -111,6 +114,51 @@ class KothPluginTest {
     private void sampleAfter(long seconds) {
         clock.advanceSeconds(seconds);
         server.getScheduler().performTicks(KothEvent.SAMPLE_TICKS);
+    }
+
+    /** Warnings the plugin logs from now on. */
+    private List<String> warnings() {
+        List<String> warnings = new ArrayList<>();
+        plugin.getLogger().addHandler(new Handler() {
+            @Override
+            public void publish(LogRecord record) {
+                if (record.getLevel() == Level.WARNING) {
+                    warnings.add(record.getMessage());
+                }
+            }
+
+            @Override
+            public void flush() {
+            }
+
+            @Override
+            public void close() {
+            }
+        });
+        return warnings;
+    }
+
+    @Test
+    void adminWithoutKothUseCanStillManageArenas() { // a server may take koth.use from everyone to hide /koth
+        PlayerMock mod = server.addPlayer("Mod");
+        mod.addAttachment(plugin, "koth.use", false);
+        mod.addAttachment(plugin, "koth.admin", true);
+        mod.performCommand("koth list");
+        assertEquals(List.of("[KOTH] No arenas yet. /koth create NAME"), chat(mod));
+
+        PlayerMock player = server.addPlayer("Player");
+        player.addAttachment(plugin, "koth.use", false);
+        player.performCommand("koth");
+        assertTrue(chat(player).stream().noneMatch(line -> line.contains("KOTH event")));
+    }
+
+    @Test
+    void scheduleWithAnUnknownArenaWarnsOnReload() throws IOException {
+        createHill();
+        List<String> warnings = warnings();
+        reloadWith(SHORT_GAME + "schedule: [\"DAILY 20:00 hill\", \"DAILY 21:00 hil\"]\n");
+        assertEquals(1, warnings.stream().filter(w -> w.contains("'hil'")).count(), warnings.toString());
+        assertTrue(warnings.stream().noneMatch(w -> w.contains("'hill'")), warnings.toString());
     }
 
     @Test

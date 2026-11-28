@@ -30,7 +30,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.TreeMap;
+import java.util.concurrent.ConcurrentSkipListMap;
 
 public class KothPlugin extends JavaPlugin implements Listener {
 
@@ -40,7 +40,8 @@ public class KothPlugin extends JavaPlugin implements Listener {
     private YamlConfiguration bundledMessages;
     private KothConfig config = KothConfig.DEFAULT;
     private Messages messages;
-    private Map<String, Arena> arenas = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    /** Concurrent: Paper may build tab suggestions off the main thread while a command changes the arenas. */
+    private Map<String, Arena> arenas = new ConcurrentSkipListMap<>(String.CASE_INSENSITIVE_ORDER);
     /** False while arenas.yml could not be read: arena changes are refused so the file is not overwritten. */
     private boolean arenasLoaded;
     private Clock clock = Clock.systemUTC();
@@ -260,6 +261,11 @@ public class KothPlugin extends JavaPlugin implements Listener {
         messages = new Messages(messagesYaml);
         arenas = Arena.load(arenasYaml, getLogger()::warning);
         arenasLoaded = true;
+        for (Schedule.Entry entry : config.schedule().entries()) { // a typo shows now, not at the start time
+            if (!arenas.containsKey(entry.arena())) {
+                getLogger().warning("Schedule line for arena '" + entry.arena() + "': there is no such arena (/koth list)");
+            }
+        }
         publishSnapshot();
         return null;
     }

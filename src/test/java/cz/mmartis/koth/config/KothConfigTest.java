@@ -80,6 +80,16 @@ class KothConfigTest {
     }
 
     @Test
+    void captureTimeLongerThanTheEventWarns() throws Exception { // nobody could ever win
+        KothConfig config = parse("capture-time: 1200\nmax-duration: 15\n");
+        assertEquals(Duration.ofSeconds(1200), config.captureTime()); // kept: the admin may raise max-duration next
+        assertEquals(1, warnings.size(), warnings.toString());
+        warnings.clear();
+        parse("capture-time: 900\nmax-duration: 15\n");
+        assertEquals(List.of(), warnings);
+    }
+
+    @Test
     void zoneParticlesCanBeTurnedOff() throws Exception {
         assertFalse(parse("zone-particles: false\n").zoneParticles());
     }
