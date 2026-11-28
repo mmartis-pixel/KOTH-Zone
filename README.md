@@ -1,4 +1,4 @@
-# KOTH
+# KOTH Zone
 
 King of the Hill events for Paper servers: one player holds a zone alone long enough to win, with a schedule, a bossbar, a particle outline of the zone, command rewards and PlaceholderAPI placeholders.
 

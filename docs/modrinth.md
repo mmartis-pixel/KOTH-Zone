@@ -1,8 +1,8 @@
-# Modrinth page: KOTH
+# Modrinth page: KOTH Zone
 
 Copy the parts below into the Modrinth project form.
 
-**Name:** KOTH (working name: check on Modrinth that it is free before publishing)
+**Name:** KOTH Zone (slug `koth-zone`, free on 2026-11-28)
 **Summary (max 256 chars):** King of the Hill events for Paper: hold the zone alone to win. Schedule in your time zone, bossbar, particle outline of the zone, command rewards and PlaceholderAPI placeholders. Small, clean config.
 **Categories:** Minigame, Game Mechanics
 **Environment:** Server only
@@ -11,7 +11,7 @@ Copy the parts below into the Modrinth project form.
 
 ## Description (paste as the project body)
 
-KOTH runs King of the Hill events on your server: a zone, a timer and one rule. The player who holds the zone alone for long enough wins.
+KOTH Zone runs King of the Hill events on your server: a zone, a timer and one rule. The player who holds the zone alone for long enough wins.
 
 **How an event plays**
 - Step into the zone alone and the capture starts; the bossbar shows your name and progress.
