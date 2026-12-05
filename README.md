@@ -3,6 +3,7 @@
 King of the Hill events for Paper servers: one player holds a zone alone long enough to win, with a schedule, a bossbar, a particle outline of the zone, command rewards and PlaceholderAPI placeholders.
 
 ![demo](docs/demo.gif)
+## Download- [Hangar](https://hangar.papermc.io/mmartis/KOTH-Zone) (recommended)- [GitHub Releases](https://github.com/mmartis-pixel/KOTH-Zone/releases/latest)
 
 ## Features
 - Box-shaped arenas set in game with two corners; the zone reaches 2 blocks above the top corner, so jumping does not throw anyone out.
